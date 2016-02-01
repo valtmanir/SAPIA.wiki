@@ -1,14 +1,20 @@
 ### Foundations
-The HTTP Handler implements the IHttpAsyncHandler by calling asynchronous cryptographic methods in order to minimize the resource consumption and improve the performance.
+The HTTP handler implements the IHttpAsyncHandler by calling asynchronous cryptographic methods in order to minimize the resource consumption and improve the performance.
 
 ### Allowed Authentication Methods
 In order to be able operating the server only with the SAPIA authentication, all authentication methods **except** Anonymous Authentication must be disabled for the web site or web application. 
 
 ### Register the Handler
 The **AsyncAuthenticationHandler** must be registered in the **Web.Config**, but there is a difference in the implementation details between the IIS versions and the Classic vs. Integrated pipeline application pool methods. Therefore, the example in the project runs on a .NET 4.0 application pool with **Integrated pipeline** mode settings. Make sure the handler is registered correctly by running the application and making sure that the response from the server comes with code 401 (Unauthorised).
+The steps to register the handler are:
+
+1. Compile the SAPIA project.
+2. Add to your web application's bin folder the **SAPIA Server SDK.dll**, **IDataAccessObject.dll**, **DataAccessObject.dll** and **app.config** files.
+3. Add a reference to the **SAPIA Server SDK.dll** file.
+4. Edit your **Web.Config** file to include the section `system.webServer` as described [here](https://github.com/valtmanir/SAPIA/blob/master/DemoWebApp/Web.config).
 
 ### Implementation Requirements
-As mentioned before, the persistence layer is decoupled from the project implementation, and therefore, any persistence layer can be used with the SAPIA project. The SAPIA project comes with a mocked up database that implements the `IDataAccessObject` interface. The interface includes 2 methods enabling the SecretKey retrieval and the keys persistence. 
+As mentioned before, the persistence layer is decoupled from the project implementation, and therefore, any persistence layer can be used with the SAPIA project. The SAPIA project comes with a mocked up database that implements the `IDataAccessObject interface`. The interface includes 2 methods enabling the SecretKey retrieval and the keys persistence. 
 
 ##### `string GetSecretKey(string sharedKey)`
 This method retrieves the secret key of the identity based on the shared key string.
@@ -18,7 +24,7 @@ The method persists the key pair (secret and shared keys) for a given identity. 
 If the key pair succesfully persisted, the method returns true.
 
 **Important**: 
-The implemented class needs to be initiated in the authenticator verifier class that implements `IMessageAuthenticationVerifyer`. 
+In order to make it production ready, replace the **DataAccessObject.dll** file with your own implementation of the `IDataAccessObject interface`. use the example from [here](https://github.com/valtmanir/SAPIA/blob/master/DataAccessObject/DAO.cs).
 
 The SAPIA project comes with HMAC-256 authentication out of the box. If the algorithm is not satisfying the performance or other technical needs, there are two options to implement `IMessageAuthenticationVerifyer` - change to another HMAC factory in the provided `HMACAuthenticator Class`, or implement **symmetric** encryption class, where the secret key is the encryption key of the message.
 The implementation of the `IMessageAuthenticationVerifyer` consists of 1 method as follows.
