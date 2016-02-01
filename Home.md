@@ -50,5 +50,8 @@ The client side is transparent to any server-side configurations. Include the DL
 * IIS Server with anonymous authentication enabled.
 * .NET framework 4 and above.
 
+## NuGet Package
+A NuGet package can be downloaded using the pre-installed Visual Studio NuGet package or by downloading directly from [here](https://www.nuget.org/packages/SAPIA-Secure_API_Authentication/1.0.1).
+
 ## License
 This open source project is published under [MIT license](https://github.com/valtmanir/SAPIA/blob/master/LICENSE).
