@@ -1,17 +1,17 @@
 ### Foundations
-The HTTP handler implements the IHttpAsyncHandler by calling asynchronous cryptographic methods in order to minimize the resource consumption and improve the performance.
+The HTTP module implements the IHTTPModule that authenticated the request. If the request cannot be authenticated, the HTTP module intercepts the response and sends an unauthorised status code.
 
 ### Allowed Authentication Methods
 In order to be able operating the server only with the SAPIA authentication, all authentication methods **except** Anonymous Authentication must be disabled for the web site or web application. 
 
-### Register the Handler
-The **AsyncAuthenticationHandler** must be registered in the **Web.Config**, but there is a difference in the implementation details between the IIS versions and the Classic vs. Integrated pipeline application pool methods. Therefore, the example in the project runs on a .NET 4.0 application pool with **Integrated pipeline** mode settings. Make sure the handler is registered correctly by running the application and making sure that the response from the server comes with code 401 (Unauthorised).
-The steps to register the handler are:
+### Register the Module
+The **AuthenticationModule** must be registered in the **Web.Config**, but there is a difference in the implementation details between the IIS versions and the Classic vs. Integrated pipeline application pool methods. Therefore, the example in the project runs on a .NET 4.0 application pool with **Integrated pipeline** mode settings. Make sure the module is registered correctly by running the application and making sure that the response from the server comes with code 401 (Unauthorised).
+The steps to register the module are:
 
 1. Compile the SAPIA project.
 2. Add to your web application's bin folder the **SAPIA Server SDK.dll**, **IDataAccessObject.dll**, **DataAccessObject.dll** and **app.config** files.
 3. Add a reference to the **SAPIA Server SDK.dll** file.
-4. Edit your **Web.Config** file to include the section `system.webServer` as described [here](https://github.com/valtmanir/SAPIA/blob/master/DemoWebApp/Web.config).
+4. Edit your **Web.Config** file to include the sections `system.webServer` and `identity` as described [here](https://github.com/valtmanir/SAPIA/blob/master/DemoWebApp/Web.config).
 
 ### Implementation Requirements
 As mentioned before, the persistence layer is decoupled from the project implementation, and therefore, any persistence layer can be used with the SAPIA project. The SAPIA project comes with a mocked up database that implements the `IDataAccessObject interface`. The interface includes 2 methods enabling the SecretKey retrieval and the keys persistence. 
